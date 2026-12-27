@@ -12,6 +12,16 @@ import urllib.request
 import zlib
 
 SERVICE = dict(id='EARTH', title='Earth / USGS NASA NOAA', extensions=['BIN'], kind='CONVERT')
+VBUS_API = {'version': 1, 'methods': {
+    'QUAKES': {'file':'QUAKES.BIN','schema':'EQ01','input':0,'row':20,'limit':12,'origin':'NET',
+               'description':'USGS / UTC seconds, lat/lon E6, depth m, magnitude x100, reserved'},
+    'STORMS': {'file':'STORMS.BIN','schema':'ST01','input':0,'row':16,'limit':6144,'origin':'NET',
+               'description':'EONET / UTC seconds, lat/lon E6, track index, wind kt (65535 if absent)'},
+    'VOLCANOES': {'file':'VOLCANO.BIN','schema':'VO01','input':0,'row':32,'limit':12,'origin':'NET',
+                  'description':'EONET open events / UTC seconds, lat/lon E6, 20 ASCII bytes'},
+    'SOLAR': {'file':'SOLAR.BIN','schema':'XR01','input':0,'row':8,'limit':6000,'origin':'NET',
+              'description':'GOES 0.1-0.8 nm / UTC seconds, X-ray flux in nW/m2'}
+}}
 # These two assets are inserted by build.py. No host paths in the add-on.
 FONT = base64.b64decode('AAAAAAAkJCQAJFpaAAAAWv5a/lp2ruRc4poSJEiaRKhEqrYkJAAAACJEREQiSCQkJEgAqkSqAABE7kQAAAAAJEgAAO4AAAAAAAAkEhIkSIhumpqabiRsJCR+7hJuiP7uEm4S7pqa/hIS/ojuEu5miO6abv4SIkREbppumm5umn4SbAAkACQAACQAJEgiRIhEIgD+AP4AiEQiRIjsEiQAJGSavoh2ZJqe+prsmuya7HaIiIh27Jqamuz+iOyI/v6I7IiIdoi6mnaamv6amn4kJCR+chISmmSaqsyqmoiIiIj+mv76mpqc2rqammSamppk7JrsiIhkmpq+duya7KqadohkEux+JCQkJJqamppumpqaamSamvr+mpqaZJqamppkJCT+EiRI/mxISEhsiIhEIhJmIiIiZkSqAAAAAAAAAP5IJAAAAABmlpp+iIjsmuwAdoiIdhISdpp2AGT6jGY2RO5ERAB2mnJsiIjsmpokACQkJBIAEhJsiJiqzLpMRERENgDq/rqaAOyampoAZJqaZADsmuyIAGaadhIAdoiIiAB2xDLsRO5ERDYAmpqadgCamqpEAJqa/moAmmRqkACamnIcAP4kSP42JIgkNiQkJCQkzEQiRMwAVqoMAP7+/v7+')
 COASTS = json.loads(zlib.decompress(base64.b64decode('eNpdWkmyxSgO3NdZ/CKYh7NU1P2v0ZIyU/bvFWkBAoPQBP/+8++/v7rG89v3v8fgvAlJ/e/xNuuZw6n7mS1qywdEzXnm9HK95UDnOurz60ar4zy/FWAbbwfTqmpVXS2B5vM7Afrz87nUfkjpl/2cMgPYLEeALtA4mle1AD6IKABTbTbbYI6Ybx1P8K77icHqze/O7+BSD8vFoW0xwLbcp5AQ3Gtl6Zyxonc8OxbqboGgvLUniEsgKKy1Lvdv7Ra4qoo2aH/Os4eIO3arPnsFKBz9BdEYHX3i4OtTF6rvTOID8lL7t0EKznpq1K/91KgGBbX7kLiXQFA47fa0HsTxtMJagi1wnxaCmI3P/EMBq2ni6Hv1mybB0XH2Z1yBWJM5nhFzmFOUK8pW9+DD6Y1naekWzsAWWM/C8kYb/qxtTUxsGahck3VJIWjPiqGXmK9DVms+q/8Fl8PZkq7gvCd72UKhygZ9KZOLSdA5loPDxjsW5wjcwjnbH2394+6idK4zqyob408pq1OyVwUmm11xQBtKVCmk1tISlY8AAxz11XycUrNfy349GR/KfC3riyaEVn8Rkv7SiE6imX1v0opojjZqYzQO3Xo2WHlKdBZZq6bvPLQ80QC/1pZ+rQ21azNR+6yjC0WBJv8/xAYm+BNTmS3RfCYmhVo2NeUKLe/aVajKBKBW8588YD5DnJ7aDo8Pa9l0NwppdUnGr4KmHZtSLr6R4OU0opG1MxWOzaX7ppiG777i+d1Yxnc0tbUMks0T5cqqaYq8+s8FcD5usZq3cuvUgjJEMcsTqscpoewCbHXXSRhuvGLqXk9kfU+h9rEDFDS0S/3JBqv8QZUH32nUL841yLaIXwRFaZ2oY86fWikOIXDRDmQLO6y/91z+8ny7cP4ksTfbkKo2+60Y2ZxUGF3/lRbmdPlSh7kMGpAvdkka5+dCCsvrYMqh6KLIAXHi+uOAmMSzY1RxClUuiK9weB4ksb7QDZmHbggoHGRqCkvOTVBQawbrN4K3L/WoiUAb39oevU0r/0IuqxnHX4+BTbEKgR+Z2zTGUKcPy5q0qLVj9htbazxiJdiXntpRp0Bw2pa6j/mnVpvQfHqxS763fdA14uTrTFq2q51nyHXtF4FL1V475wqnzg/STGeuy+OrTS4fvMi+krbUY3jfdCjpbY6snYkWj28IBebip7Jhz4s2xtv1q77YDudHWhXNfdTQQUBD/ibWJWhdM+3pzJLmXKrWoPOwmaV1zu5voAhpDSq34sqvrZTvdkhBFZsduKNeWQma6jqcWtPU2lPsRcmSfeRV+1EHaHSmm06jt0nQ1X3RiU5KYROxS8kqOpDeur7jS/Cd7dWIRwNd+fEKG8zUohkoqC3SBS6X0azo4JYpsNgGjdlRUYTX9r/NJoA5NP7b5pvE36PHu76FC1v1w/qH98fWc7gLi40Pl3iTXnVE8ocufOgAV2FHESVlxNziwaXigSsfyuQwLXWCWc7Lc0QxNUPZGUZ1Hcqu4CsFGPJrJ5eCfFXVP3wWTwWOlsV3PE/loaapAjENTskcdGkkgvVQW5k339ielPKhrLdXsLrkzuEufjWoqu8gdNH5xcV8JvYHUa8tOMqg0+w/M8xuZznoa8nn6mBhnzFdekqLXlRX4EFnS47YJ8ze5HrTsWPEUOXpV7lXJmLwuJpcr6Y2TpmioHvw4Ypz3Fi7q4VOIB3I9W0vwE+Npu6vq+hn+vJ0HoohDkRUpLBWCT4sgR+bBF2KY4iBtA0OALq/rFLBNNUWgY81Y+38HNTOs5bOnNnfSxeqNoJLPwsEc7NqZUz3gsJwctHnQ2lCHiXSBV5Gu/A1BWIDBzMMPzcasV2duurnuZGKRjJfP7fTcaLDqWxXjmYfDGZheH7zJG3TaIF2OG8Yt0CjMggV6vQUfulUhItJtOhyeLT6o2x78gaL5vZhyAGd7U0LbEb5CixD4wZoDLmxDoeuXVA2Uwkw6MG9bjm/zBdUOiHh6PYthD8IV6klGlk7xHm8PXI05BH+/oF/9L+/GAugCP7H43uF2CO623aHf29eapT4RmTCsG8xgeO5hIg0mOKZDK4no2FjgZL9UCL+sXPna+LRZZwWfUeJJgy2GtNA+Ka/y9aNvRcmYqo06Kj/v/3EiY9cE7Mjh6kEHIyzcdQiuKsZ8GHr3MwixePOIjbR3csPKgrM1a4kajBtQEs9Wia32lVU3hmoVJgpBLJF4atCWmWNAl3FMwpzT8bGUvee81w1w22mW2vSDsyARZtTEbbTGJZv9Vjtgz5RfVNfxtEmH4qt3yi7yh54O9KUXop2RJv5IB+XiYeuVJX/2851XpnsYA+nnaRd7ZtQZe1VpYWVS4lOMLvjrWISKhNGyoNc8TlKnB0x9BzcVn6qUEWwqr5V71iVQ2BZr8z0bbSsh7Y9QKf4Yp9Nnl/KpMaaEnXwMcpS7nJJ8RAUjr7UeGnHfYMKNS7kwkVgKgXZmAaAj7DkLJiuoa6llfY0IoEkd9FKO2eC7FVEoVvlnAms16SOH1Ku1Jn0r/y/htIKBEmZcKxcXb5g/6Vs+H5BWdyvXrm8OLymMLoSlF0JSpzcqypzuptkrCl1gRz0rQLWq1JamCw2DxmDdjgRPhbM9nn9cuKH9p/arVFBucW//G9ms4coTaArcR29pErh9S6Wk+5we7+pdS1qjOV3p1Y+6OtzT3nhXZSoUkKQU6j6Z9d6TGVq7aj8tANMmlXOp7D8fMd43IzGibin7ytnug8l99o0B0puudWH5PhPhZlr+B4UrU5ZM88mBNT+L+TT+IE+IJ32l4O5PdRToG28wfkEf9fUhQm/g2+UjXHIZb0iBvLzMv7zPMytsHz3K74vp8PZkwnGLpTyRrFnetJXHJqIp6nywFUeRR3klmUc9YpiQv8cWIwL3eNByGGJqPQNTgZ+DyWDlUZNZ8uSJZcntJIt36KfgJJGyyOGDqdgMY8aBsSWKeiVBq+yf6URs2WbXFbMq4BO3bfwNaEkK28iGv0Z29v4trASJb/tQIRFGNTx/s3876Ls4JuWr++35IFCSSs4+DPmeoFfhxEZtFeDNnLQlKictF6L81k0PovzXLSPuvHRFdCipd28/TA9ETZv039zo+H9TO3GvDbn6Tc+B/XB38vK/hX14Lf4zQsEd8kakkcoeTtzeMGi+57D20k33XsxmbEPM3akXLSNe4ouAArZeT5gV6qk3RiXk3I/FORueUFWtXrupuzCdCUoW1WbklBPVEEnHm6n50kJLgVK5jdYFSaXCRiT19UFFNjrBtCzuzhli75DgM5sMChTY00dgakhJh2NCIkvtfZUnpJBMm9WPEdIBTSZzOjKajTponZlLC6VtavXIbC5C11po6680lDWrStUHrrVBqUm5ya9n0O0pyuERnq00jePnFPV3beST8gzuf+e6SjdkyPYNif/skTQXQqaXCYJSn8kfZXi2NkuEm4nIglrHTbbfIAI/MwpCKt+aZDNAYhZutmvkPKYkadSvynVDXab3d1o83BGaW5R+CO2vWFATSbaRvCFb67KpF21MDzKyfzabG87BmUoF+kb3yZQsXLGt1IJxaJ4SaUW43SGPmYQ8d34TUtvJe6lmPnIkqtt88JtV8Xy2XwH7O6P9jcSpJFIrwLUpoirAwzoWyT0PSePyRSmsiOTTQPEhHfmxY+uBpwPsux5HZDZeyXvG6Z1kRS4D21f2A7HzKq0B88qUJj1QV7GX20wCnofItSdEcxXjTSlhtv+JJoz8/rLC1LPPhyO4zADOFHjog8wbvqGLlktrFCoxUu9uGDATV9cIelpztGlIeBWBCno3XjLHJADz4T1vXrzNSS11BcOXdPFbd+gY0zaTtpKmqd88lEDbxqdhvDK58mnCjYe3zM4ytTQygQTX0RUjbHzx/yqa2faZeuZyBddjXaQ5rxaQBc+1HrCjGjmQp789fy3D5r555xe4c8e/mqtrPALrc3cCYBf5YR96loX38r4cf9H+QAAeTe7xDlWs4rS2AZgsM05ZOibtTa1oVBnJS4ntq7YQGvZrmtWQFOXVKh14SHSXGtsTNN1Iqx7vBULLkuLG1eMzAy1RLq5jr5n0Gz7yXgPEnMFO/PQeyrPsFuikrVdWY2t7HYY+5Wn+cucryd2PhY54Ybwsr0qMTkzRUlaNIj70wsvDCDyd9qwIbXhMlnzwrbmhS0RajlkJocrI8v1JqPj/LfUBEIZyIGmposxrasSoaCpgeJhoszNNT0QakNAS+Zx//6bLegCUYV8JQM1E5Ko05MqLyfsIEqGRl4yKTlo3/DNAM3o4YJ4ucE33JbB+xnnV+CEj5yp3p2s9qY88q2Ji4GeJi1lkFf7vOTSkzHoK1Ayl7ukiJYyFARR9T7KK8pk5auVlY/xcqPKzmdNI58s1Uyq9URNfGpPpEHibVLJt0k1XwxVvcTYmRbdmQzVuCcfSJ2k7fep1FHLo3dXe30oSjykv27B0u6vB59vCbaeZACAwqTFZfAw+J4qKFI/BPd9F3WZ545nXktg5pKtvwjNeS+q/LaeDnnloZLUuyHzEKGYivLX/uTo4i4XZUUFWnJWC708WwjgcZMSie/DzaRIGo4k5WVlHCShRzbz6ArhKOm0ddew7993nFfg6Inn4QSOXkz9oShZCs7+hqCwzftH+XJpcyZ+NYBrw0qKxXV0YLQCjQvo1hWgFT3U0tz80mCraglMct66tNy6ooTsNb3ra0oIN0bHv7Y+oKiq8MoM9sFD+C6g+zWCw0zsVLLcA7bNuznw8ZsVvdTCWLMK6FXe1GGb2o4lYJuIX15697clIUsys7RipmSPbgKPbgAJYi8+qmSkKun5GO490uO///7575//AVuIio0=')))
@@ -239,7 +249,7 @@ def globe(page,focus,others=(),track=()):
     return page
 
 
-def earthquakes(data):
+def quake_rows(data):
     events=[]
     for f in data['features'][:1024]:
         try:
@@ -253,6 +263,11 @@ def earthquakes(data):
             events.append((mag,when,x,y,depth,p.get('place') or 'EPICENTRE'))
         except (ValueError,TypeError,KeyError,OverflowError,OSError):continue
     events.sort(key=lambda e:e[:2],reverse=True)
+    return events
+
+
+def earthquakes(data):
+    events=quake_rows(data)
     for mag,t,x,y,depth,title in events[:LIMIT]:
         date,hour=utc(t)
         yield globe(Page(0,title,'M '+f'{mag:.1f}',[
@@ -261,7 +276,7 @@ def earthquakes(data):
             (x,y),[(e[2],e[3]) for e in events[:32]])
 
 
-def eonet(data,topic):
+def event_rows(data,topic):
     events=[]
     for event in data['events'][:LIMIT]:
         points=[]
@@ -274,6 +289,11 @@ def eonet(data,topic):
         if points and (topic==2 or len(points)>1):
             events.append((points,event))
     events.sort(key=lambda item:item[0][-1][0],reverse=True)
+    return events
+
+
+def eonet(data,topic):
+    events=event_rows(data,topic)
     for points,event in events:
         t,(x,y),_=points[-1]
         date,hour=utc(t)
@@ -291,7 +311,7 @@ def eonet(data,topic):
             yield globe(page,(x,y),[p[-1][1] for p,e in events])
 
 
-def solar(data):
+def sun_rows(data):
     # The long GOES XRS channel, averaged by the provider over a minute.
     # Gaps remain unconnected. Each horizontal bucket preserves the peak.
     samples={}
@@ -302,6 +322,11 @@ def solar(data):
             f=float(entry['flux'])
             if 0<f<1:samples[t]=f
         except (TypeError,ValueError,KeyError,AttributeError):continue
+    return samples
+
+
+def solar(data):
+    samples=sun_rows(data)
     if len(samples)<2:return
     end=max(samples)
     for hours in (24,6,1):
@@ -337,7 +362,37 @@ def solar(data):
         yield p
 
 
+def records(topic,feed):
+    # The same validated rows as the UI, in fixed point for the Z80.
+    def location(t,x,y):
+        return int(t.timestamp()),round(y*1e6),round(x*1e6)
+    if topic==0:
+        for mag,t,x,y,depth,_ in quake_rows(feed)[:LIMIT]:
+            yield struct.pack('<IiiihH',*location(t,x,y),round(depth*1000),round(mag*100),0)
+    elif topic==3:
+        for t,flux in sorted(sun_rows(feed).items()):
+            yield struct.pack('<II',int(t.timestamp()),round(flux*1e9))
+    else:
+        for i,(points,event) in enumerate(event_rows(feed,topic)):
+            if topic==1:
+                for t,(x,y),g in points:
+                    v=g.get('magnitudeValue')
+                    wind=round(v) if (g.get('magnitudeUnit')=='kts' and
+                                      isinstance(v,(int,float)) and 0<=v<=500) else 65535
+                    yield struct.pack('<IiiHH',*location(t,x,y),i,wind)
+            else:
+                t,(x,y),_=points[-1]
+                title=ascii_label(event.get('title','NASA EONET')).encode('ascii')
+                yield struct.pack('<Iii20s',*location(t,x,y),title)
+
+
 def run(name,data):
+    if name!='VIEW.BIN':
+        files=('QUAKES.BIN','STORMS.BIN','VOLCANO.BIN','SOLAR.BIN')
+        if name not in files or data:raise ValueError('EXPECTED DATA FILE WITHOUT INPUT')
+        topic=files.index(name)
+        blob=b''.join(records(topic,fetch(topic)))
+        return dict(type='files',entries=[dict(name=name,size=len(blob))]),blob
     if name!='VIEW.BIN' or len(data)!=1 or data[0]>=4:raise ValueError('USE VIEW.BIN 0..3')
     mode=data[0]
     feed=fetch(mode)

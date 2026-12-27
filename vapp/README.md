@@ -8,7 +8,7 @@ Pakiet .VAPP to pojedyncze archiwum ZIP. V-Bus sprawdza jego strukturę, pokazuj
 1. Uruchom nowy V-Bus. Włącz Share w usługach. W panelu Pliki dodaj własny plik .VAPP albo umieść go w Share.
 2. Uruchom ZX 128K z nowym obrazem OS V przez Spectranet i sprawdź połączenie komendą `NET`. Przy wymianie wersji systemu zrestartuj ZX po zapisaniu pracy.
 3. Wpisz `VAPP USER VARNA`. Profil zapamięta się na bramie. Nick ma od 1 do 12 znaków ASCII. Pierwszy jest literą lub cyfrą. Później dozwolone są także minus i podkreślenie. Domyślna nazwa to PLAYER.
-4. Wpisz VAPP, aby zobaczyć listę. Komenda VAPP NAZWA otworzy kartę pliku NAZWA.VAPP. Gdy niczego nie dodasz, biblioteka będzie pusta.
+4. Wpisz VAPP, aby zobaczyć listę. Komenda VAPP NAZWA otworzy kartę pliku NAZWA.VAPP. W świeżej konfiguracji pełnego V-Bus znajdziesz tu również EARTH.
 5. Q i A przesuwają wybór. P i N zmieniają stronę. ENTER otwiera kartę, I instrukcję, C okładkę, a H tabelę wyników. B cofa. Spacja zamyka bibliotekę. Na karcie Y uruchamia program.
 
 **Uruchamiaj tylko zaufane pakiety.** Z80 wykonuje kod bez izolacji. Kontrola CRC wykrywa uszkodzenia podczas przesyłania. Nie potwierdza autorstwa ani bezpieczeństwa kodu. W grze przypisz klawisz wyjścia, na przykład X, do procedury porządkującej i RET. Zawieszony program może wymagać resetu.
@@ -89,6 +89,10 @@ Zapisuj stan logiczny, np. numer etapu, współrzędne, ziarno i ekwipunek. Spra
 Wyniki należą do konkretnej zawartości paczki i daty UTC z chwili startu. Udostępniane są graczom tej samej bramy. Brama ufa wynikowi przesłanemu przez grę. Nie ma globalnego rankingu, publicznych kont ani ochrony przed fałszowaniem wyników. Pseudonim jest selektorem zapisu.
 
 Gra sama odtwarza ducha. Symuluj przeciwnika według tych samych reguł i z tym samym ziarnem. Przy 50 klatkach na sekundę zapis jednego bajtu sterowania na klatkę wystarczy na około 81 sekund. Przy dłuższych rundach zapisuj zmiany kierunku i czas trwania. Trzymaj zapis bieżącego lotu poza V_DATA, zanim wywołasz inną funkcję.
+
+### Dane z wtyczek
+
+[WAVE](WAVE/) pokazuje, jak przekazać parametr z Z80 do Pythona i odebrać 2048 punktów. [Instrukcja DATA/1](../docs/DATA-1-pl.md) opisuje również odczyt danych z EARTH i ISS.
 
 ### Urządzenia V-Bus dla programów Z80
 

@@ -6,6 +6,10 @@ Connect a Spectrum from 1985 to today's network services through one interface. 
 
 <p><img width="48%" alt="FujiNet Lobby on OS V showing game rooms for ZX Spectrum" src="screenshots/fujinet.png"> <img width="48%" alt="OS V with ISS ground track and estimated position" src="screenshots/iss.png"></p>
 
+## Data for your Z80 programs
+
+Fetch a set of coordinates from EARTH or ISS and draw it your way. [V-Bus DATA/1](docs/DATA-1.md) lets a Python service describe its records and deliver them in pages of up to 4 KiB. Try [WAVE](vapp/WAVE/) offline or read the [Polish guide](docs/DATA-1-pl.md).
+
 ## EARTH · A ZX observatory
 
 Type `VAPP EARTH`, then press U and Y. The Z80 plots earthquake locations, storm tracks, volcano reports and the Sun’s X-ray flux. The [service](services/earth.py) and [Z80 application](vapp/EARTH/) are included in V-Bus. No extra installation or API key is needed.

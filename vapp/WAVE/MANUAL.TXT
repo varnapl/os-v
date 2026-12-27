@@ -1,0 +1,8 @@
+WAVE / V-BUS DATA/1
+
+Install wave.py on the V-Bus host first.
+U grants access to WAVE. Y starts the app.
+The ZX requests 2048 points in two pages.
+Space returns to OS V.
+
+Red border? Check SVC, wave.py and the U grant.

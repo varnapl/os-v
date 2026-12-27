@@ -1,5 +1,9 @@
 # OS V + V-Bus
 
+## 2.0.0-dev.8
+
+- V-Bus DATA/1 for Z80 programs. Discover read-only methods, request records in the background and page through EARTH, ISS or custom service data.
+
 ## 2.0.0-dev.7
 
 - EARTH included in V-Bus and the VAPP library. USGS earthquakes, NASA EONET tracks and volcano reports, and NOAA GOES charts rendered by the Z80.

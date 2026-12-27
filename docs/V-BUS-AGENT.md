@@ -1,5 +1,7 @@
 # V-Bus · instrukcja dla agenta tworzącego usługę OS V
 
+Jeżeli wyniku potrzebuje program lub gra na Spectrum, w tym samym pliku dodaj [DATA/1](DATA-1-pl.md). Skorzystaj z [wave.py](../services/wave.py). Opisz pola i jednostki, ogranicz rozmiary i sprawdź pusty wynik, jedną stronę oraz wiele stron w [SDK](../check.py).
+
 Przygotuj dla użytkownika **jeden samodzielny plik Python**. Po instalacji w lokalnym panelu V-Bus ten sam moduł działa z terminala ZX i z zakładki Pliki. System na Spectrum, klient sieciowy i kod bramy pozostają bez zmian. Ten format służy do obróbki pojedynczego pliku. Profile modeli dodaje się osobno w zakładce **Agenci AI**.
 
 ## Co dostarczyć

@@ -1,5 +1,7 @@
 # V-Bus · building a service for OS V
 
+For data consumed by games or other VAPPs, implement the optional [DATA/1 contract](DATA-1.md) in the same file. Start from [wave.py](../services/wave.py). Document the binary layout, set bounds and test the empty, one-page and multi-page cases in the [SDK](../check.py).
+
 Deliver **one self-contained Python file**. Once installed in the local V-Bus panel it works both from the ZX terminal and from the Files tab. Leave the Spectrum software, network client and bridge unchanged. Each invocation processes one input file. Configure language model profiles separately under **Agenci AI**.
 
 ## What to deliver
