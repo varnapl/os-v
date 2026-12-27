@@ -12,7 +12,9 @@
 %load ""
 ```
 
-The TNFS loader sets the host automatically. On Spectranext with HTTPS support you can also [mount the published directory](https://spectrumv.pl/zx/). For that method set the address manually after startup with `HOST 192.168.1.5`, substituting your host address.
+The TNFS loader sets the host automatically. On Spectranext with HTTPS support you can also [boot from our website](https://spectrumv.pl/zx/) before starting V-Bus.
+
+If you see `V-BUS / NOT CONNECTED`, you can work locally. Type `HELP` for commands. For network services, download [V-Bus](https://spectrumv.pl/#download) and follow steps 1–2. Enter the **ZX IP** from the Spectrum screen in the panel. If the IP is missing, check the network and DHCP. On the ZX, type the panel’s `HOST` command with the **computer’s IP**, press Enter and type `NET`. You can connect without restarting OS V.
 
 4. Type `VER` and compare the version with the panel. Type `NET` and look for `OS V BRIDGE OK`. If you see `UNKNOWN REQUEST`, check whether an older V-Bus is still running. Save your session files before stopping the old host and reboot from the matching package.
 5. Type `FUJINET` or `LOBBY`. Select a game with Q/A, press Enter to list rooms and Enter again for server details. Use 6/7 to change platform, B to go back and Space to exit. The [FujiNet directory](https://lobby.fujinet.online/) is read-only. Playing needs a compatible game client. STALE marks the last successful response after a refresh failed.

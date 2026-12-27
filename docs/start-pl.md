@@ -12,7 +12,9 @@
 %load ""
 ```
 
-Rozruch z TNFS automatycznie ustawia adres V-Bus. Na Spectranext z obsługą HTTPS możesz też [wystartować z naszej strony](https://spectrumv.pl/zx/#pl). Wtedy po starcie podaj adres komendą `HOST 192.168.1.5`, zastępując przykładowy adres własnym.
+Przy starcie z TNFS adres bramy ustawia się automatycznie. Jeśli masz Spectranext z obsługą HTTPS, możesz też [wystartować z naszej strony](https://spectrumv.pl/zx/#pl) bez działającej bramy.
+
+Gdy zobaczysz `V-BUS / NOT CONNECTED`, możesz pracować lokalnie. Wpisz `HELP`, aby zobaczyć polecenia. Aby uruchomić usługi, pobierz [V-Bus](https://spectrumv.pl/pl/#download) i wykonaj kroki 1–2. Do panelu przepisz **IP Spectrum** z ekranu ZX. Jeśli adresu brakuje, sprawdź połączenie z siecią i DHCP. Na ZX przepisz z panelu `HOST` z **IP komputera**, zatwierdź Enterem i wpisz `NET`. Nie musisz ponownie ładować systemu.
 
 4. Porównaj `VER` z numerem w panelu. Wpisz `NET` i sprawdź, czy widać `OS V BRIDGE OK`. Gdy widzisz `UNKNOWN REQUEST`, sprawdź, czy w tle działa starszy V-Bus. Przed zatrzymaniem starej bramy zapisz pliki sesji. Uruchom ZX z tej samej wersji co brama.
 5. Wpisz `FUJINET` albo `LOBBY`. Klawisze Q/A wybierają grę. Enter otwiera pokoje, kolejny Enter wyświetla serwer. 6/7 zmienia platformę, B cofa, spacja kończy. [Katalog FujiNet](https://lobby.fujinet.online/) służy do przeglądania. Gra wymaga zgodnego klienta. STALE oznacza, że widzisz ostatnie dane sprzed utraty połączenia.

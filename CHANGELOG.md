@@ -1,5 +1,9 @@
 # OS V + V-Bus
 
+## 2.0.0-dev.9
+
+- First boot checks V-Bus and shows the ZX address, setup steps and HOST / NET instructions if the gateway cannot be reached. The V-Bus panel also shows the HOST command for a running /zx system.
+
 ## 2.0.0-dev.8
 
 - V-Bus DATA/1 for Z80 programs. Discover read-only methods, request records in the background and page through EARTH, ISS or custom service data.
