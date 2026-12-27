@@ -18,3 +18,18 @@ Rozruch z TNFS automatycznie ustawia adres V-Bus. Na Spectranext z obsługą HTT
 5. Wpisz `FUJINET` albo `LOBBY`. Klawisze Q/A wybierają grę. Enter otwiera pokoje, kolejny Enter wyświetla serwer. 6/7 zmienia platformę, B cofa, spacja kończy. [Katalog FujiNet](https://lobby.fujinet.online/) służy do przeglądania. Gra wymaga zgodnego klienta. STALE oznacza, że widzisz ostatnie dane sprzed utraty połączenia.
 
 Na początek w panelu V-Bus wybierz **Usługi → Dodaj usługę** i wskaż [zeros.py](../services/zeros.py). Włącz przykłady, sprawdź w `DIR`, czy jest OSV.SCR, i wpisz `SVC ZEROS OSV.SCR`. Nowa usługa policzy zerowe bajty ekranu.
+
+## Zorza i mapy
+
+Otwórz BUS lub wpisz polecenie. Spacją wrócisz do terminala. Każda usługa ma własny przełącznik SVC/2. Pomoc wywołasz przez `SVC HELP AURORA`.
+
+| Polecenie | Sterowanie |
+| --- | --- |
+| `AURORA` lub `AURORA SOUTH` | Enter lub Fire zmienia biegun. Klawisze 6/7 obracają glob, Q/A zmieniają skalę, C przywraca widok, U odświeża. |
+| `MAP KRAKOW` | Przesuwaj mapę padem lub klawiszami 6–9. Enter przybliża, O oddala, C centruje, M zmienia kolory. |
+| `TRAM` | T wybiera tramwaje (romby) lub autobusy (kwadraty) w Krakowie. Liczniki dotyczą widocznego obszaru. |
+| `WEATHER` | Po `MAP LONDON` zobaczysz prognozę dla Londynu. 6/7 wybiera godzinę lokalną. `WEATHER KRAKOW` zmienia miasto. |
+
+[NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) podaje czas pomiaru i prognozy w UTC. Gęstsze zielone punkty oznaczają silniejszą aktywność. PEAK to najwyższa wartość dla półkuli. Widoczność zależy też od ciemności i zachmurzenia. Panel co pięć minut sprawdza aktualizacje. Przy OLD DATA sprawdź połączenie i zegar hosta, potem naciśnij U.
+
+Host pobiera mapy widocznego obszaru od [OpenStreetMap](https://www.openstreetmap.org/copyright), pozycje pojazdów z [ZTP Kraków](https://gtfs.ztp.krakow.pl/), a wyniki wyszukiwania miast i prognozę z [Open-Meteo](https://open-meteo.com/).

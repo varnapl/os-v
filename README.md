@@ -6,6 +6,14 @@ Connect a Spectrum from 1985 to today's network services through one interface. 
 
 <p><img width="48%" alt="FujiNet Lobby on OS V showing game rooms for ZX Spectrum" src="screenshots/fujinet.png"> <img width="48%" alt="OS V with ISS ground track and estimated position" src="screenshots/iss.png"></p>
 
+## Polar lights and street maps
+
+<p><img width="48%" alt="NOAA forecast over the North Pole on a Spectrum" src="screenshots/aurora.png"> <img width="48%" alt="Kraków transit over OpenStreetMap on a Spectrum" src="screenshots/tram.png"></p>
+
+Type `AURORA` to see the [NOAA SWPC forecast](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast). Switch poles with Enter or Fire. Try `MAP KRAKOW`, then `TRAM` to see trams and buses. `WEATHER` follows your last city. All four services run with WEB off and require internet access on the host.
+
+[Controls and data sources](docs/start.md#polar-lights-and-maps) · [Watch the Atlas demo](https://spectrumv.pl/#film-atlas)
+
 ## Try it
 
 Use a ZX Spectrum 128K with a compatible Spectranet or Spectranext, or try a local session in FuseX. We test in emulation. Physical hardware verification is pending.

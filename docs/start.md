@@ -18,3 +18,18 @@ The TNFS loader sets the host automatically. On Spectranext with HTTPS support y
 5. Type `FUJINET` or `LOBBY`. Select a game with Q/A, press Enter to list rooms and Enter again for server details. Use 6/7 to change platform, B to go back and Space to exit. The [FujiNet directory](https://lobby.fujinet.online/) is read-only. Playing needs a compatible game client. STALE marks the last successful response after a refresh failed.
 
 To try a service, install [zeros.py](../services/zeros.py) in the V-Bus services panel. With the example files enabled, check `DIR` for OSV.SCR. Type `SVC ZEROS OSV.SCR` to count its empty bytes.
+
+## Polar lights and maps
+
+Open BUS or type a command. Press Space between panels. Each module has its own SVC/2 switch. Type `SVC HELP AURORA` for help.
+
+| Command | What to try |
+| --- | --- |
+| `AURORA` or `AURORA SOUTH` | Enter/Fire changes pole. Turn with 6/7, zoom with Q/A, reset the view with C and update with U. |
+| `MAP KRAKOW` | Pan with the pad or 6–9, Enter zooms in, O zooms out, C centres the map and M changes colour mode. |
+| `TRAM` | Live Kraków transit. T filters trams (diamonds) and buses (squares). Counts cover the current view. |
+| `WEATHER` | After `MAP LONDON`, try `WEATHER`. Select a local hour with 6/7. Use `WEATHER KRAKOW` to change city. |
+
+[NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) provides a forecast. OBSERVED and FORECAST use UTC. Denser green dots indicate higher activity. PEAK is the highest value in the hemisphere. Local visibility also depends on darkness and clouds. The panel checks every five minutes. OLD DATA means an earlier forecast is displayed. Check the network and host clock, then press U.
+
+The host requests map tiles for the current view from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), vehicle positions from [ZTP Kraków](https://gtfs.ztp.krakow.pl/), and city search and forecast data from [Open-Meteo](https://open-meteo.com/).

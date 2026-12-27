@@ -1,5 +1,13 @@
 # OS V + V-Bus
 
+## 2.0.0-dev.4
+
+- AURORA for V-Bus with polar NOAA forecasts, hemisphere switching and globe rotation
+
+## 2.0.0-dev.3
+
+- MAP, TRAM and WEATHER for V-Bus with vector maps, Krakow transit and 24-hour forecasts
+
 ## 2.0.0-dev.2
 
 - FujiNet Game Lobby via V-Bus, public Spectranext boot and SDK distribution.
