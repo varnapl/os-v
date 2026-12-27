@@ -1,0 +1,20 @@
+# Pierwsze połączenie
+
+[Wydania](https://github.com/varnapl/os-v/releases) · [Instrukcja](https://spectrumv.pl/pl/lab/) · [English](start.md)
+
+1. Rozpakuj cały ZIP. Na Macu z Apple Silicon otwórz `Start.command`, na Windows x64 uruchom `Start.cmd`. W wersji przenośnej wejdź do katalogu OS V-Bus i wpisz `python3 -IBu -X utf8 main.py`. Potrzebujesz Pythona 3.11 lub nowszego.
+2. Wybierz emulator lokalny albo adres komputera w sieci LAN i podaj IP Spectrum. Uruchom bramę. Udostępnij TCP 23826 i UDP 16384 tylko swojemu ZX w zaufanej sieci lokalnej. Połączenie lokalne jest nieszyfrowane.
+3. Zapisz pracę na ZX. W BASIC-u wpisz trzy linie z panelu. Dla wolnego slotu 2 i przykładowego IP komputera 192.168.1.5 wyglądają tak.
+
+```text
+%mount 2,"tnfs://192.168.1.5/"
+%fs 2
+%load ""
+```
+
+Rozruch z TNFS automatycznie ustawia adres V-Bus. Na Spectranext z obsługą HTTPS możesz też [wystartować z naszej strony](https://spectrumv.pl/zx/#pl). Wtedy po starcie podaj adres komendą `HOST 192.168.1.5`, zastępując przykładowy adres własnym.
+
+4. Porównaj `VER` z numerem w panelu. Wpisz `NET` i sprawdź, czy widać `OS V BRIDGE OK`. Gdy widzisz `UNKNOWN REQUEST`, sprawdź, czy w tle działa starszy V-Bus. Przed zatrzymaniem starej bramy zapisz pliki sesji. Uruchom ZX z tej samej wersji co brama.
+5. Wpisz `FUJINET` albo `LOBBY`. Klawisze Q/A wybierają grę. Enter otwiera pokoje, kolejny Enter wyświetla serwer. 6/7 zmienia platformę, B cofa, spacja kończy. [Katalog FujiNet](https://lobby.fujinet.online/) służy do przeglądania. Gra wymaga zgodnego klienta. STALE oznacza, że widzisz ostatnie dane sprzed utraty połączenia.
+
+Na początek w panelu V-Bus wybierz **Usługi → Dodaj usługę** i wskaż [zeros.py](../services/zeros.py). Włącz przykłady, sprawdź w `DIR`, czy jest OSV.SCR, i wpisz `SVC ZEROS OSV.SCR`. Nowa usługa policzy zerowe bajty ekranu.

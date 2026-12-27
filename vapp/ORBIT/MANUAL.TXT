@@ -1,0 +1,1 @@
+A V-Bus device study. Each request draws a new 256 x 64 field via the host CPU. ENTER changes phase. SPACE returns to OS V. The program performs no network calls while waiting.

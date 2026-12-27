@@ -1,0 +1,15 @@
+{
+  "format": "VAPP/1",
+  "id": "author.project",
+  "version": "1.0.0",
+  "title": "Your title",
+  "author": "Your name",
+  "save_format": 1,
+  "services": [
+    "profile",
+    "save",
+    "assets",
+    "daily",
+    "score"
+  ]
+}

@@ -1,0 +1,9 @@
+; Fill 256 bytes with zero. Compare in TRACE WATCH LOOP.ASM
+LD HL,$9000
+LD B,0
+FILL: INC HL
+LD A,0
+OR A
+LD (HL),A
+DJNZ FILL
+RET
