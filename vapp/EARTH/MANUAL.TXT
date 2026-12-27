@@ -1,0 +1,2 @@
+Install the EARTH add-on on your V-Bus host. On the VAPP card press U then Y.
+1 USGS earthquakes, 2 NASA cyclone paths, 3 NASA volcano reports, 4 NOAA solar X-rays. O/P browse a snapshot, R fetch again, SPACE return. All times UTC. Observations may be delayed. For visualisation only.

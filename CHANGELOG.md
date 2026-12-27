@@ -1,5 +1,17 @@
 # OS V + V-Bus
 
+## 2.0.0-dev.7
+
+- EARTH included in V-Bus and the VAPP library. USGS earthquakes, NASA EONET tracks and volcano reports, and NOAA GOES charts rendered by the Z80.
+
+## 2.0.0-dev.6
+
+- Discord logo on launch with a three-second hold and ZX attribute fade
+
+## 2.0.0-dev.5
+
+- Discord via V-Bus with scoped bot sessions, chat, Commander file transfers and an offline demo
+
 ## 2.0.0-dev.4
 
 - AURORA for V-Bus with polar NOAA forecasts, hemisphere switching and globe rotation

@@ -19,6 +19,10 @@ The TNFS loader sets the host automatically. On Spectranext with HTTPS support y
 
 To try a service, install [zeros.py](../services/zeros.py) in the V-Bus services panel. With the example files enabled, check `DIR` for OSV.SCR. Type `SVC ZEROS OSV.SCR` to count its empty bytes.
 
+## Earth and Sun
+
+Type `VAPP EARTH`, press U to allow SVC.EARTH and Y to launch. Use 1–4 for earthquakes, storms, volcanoes and solar X-rays. O/P browses events or changes the time range. R refreshes. Space exits. This works with Share and WEB off. [Watch the film](https://spectrumv.pl/#film-earth).
+
 ## Polar lights and maps
 
 Open BUS or type a command. Press Space between panels. Each module has its own SVC/2 switch. Type `SVC HELP AURORA` for help.

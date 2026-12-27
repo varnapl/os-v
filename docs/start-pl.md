@@ -19,6 +19,10 @@ Rozruch z TNFS automatycznie ustawia adres V-Bus. Na Spectranext z obsługą HTT
 
 Na początek w panelu V-Bus wybierz **Usługi → Dodaj usługę** i wskaż [zeros.py](../services/zeros.py). Włącz przykłady, sprawdź w `DIR`, czy jest OSV.SCR, i wpisz `SVC ZEROS OSV.SCR`. Nowa usługa policzy zerowe bajty ekranu.
 
+## Ziemia i Słońce
+
+Wpisz `VAPP EARTH`, naciśnij U, aby odblokować SVC.EARTH, potem Y. Klawisze 1–4 otwierają trzęsienia ziemi, cyklony, wulkany i pomiary aktywności Słońca. O/P zmienia zdarzenie lub zakres czasu. R odświeża. Spacja kończy pracę. Share i WEB mogą pozostać wyłączone. [Zobacz film](https://spectrumv.pl/pl/#film-earth).
+
 ## Zorza i mapy
 
 Otwórz BUS lub wpisz polecenie. Spacją wrócisz do terminala. Każda usługa ma własny przełącznik SVC/2. Pomoc wywołasz przez `SVC HELP AURORA`.

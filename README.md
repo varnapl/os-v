@@ -6,6 +6,12 @@ Connect a Spectrum from 1985 to today's network services through one interface. 
 
 <p><img width="48%" alt="FujiNet Lobby on OS V showing game rooms for ZX Spectrum" src="screenshots/fujinet.png"> <img width="48%" alt="OS V with ISS ground track and estimated position" src="screenshots/iss.png"></p>
 
+## EARTH · A ZX observatory
+
+Type `VAPP EARTH`, then press U and Y. The Z80 plots earthquake locations, storm tracks, volcano reports and the Sun’s X-ray flux. The [service](services/earth.py) and [Z80 application](vapp/EARTH/) are included in V-Bus. No extra installation or API key is needed.
+
+[Watch EARTH](https://spectrumv.pl/#film-earth) · [Controls and source data](vapp/EARTH/)
+
 ## Polar lights and street maps
 
 <p><img width="48%" alt="NOAA forecast over the North Pole on a Spectrum" src="screenshots/aurora.png"> <img width="48%" alt="Kraków transit over OpenStreetMap on a Spectrum" src="screenshots/tram.png"></p>
