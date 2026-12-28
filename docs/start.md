@@ -39,3 +39,7 @@ Open BUS or type a command. Press Space between panels. Each module has its own 
 [NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) provides a forecast. OBSERVED and FORECAST use UTC. Denser green dots indicate higher activity. PEAK is the highest value in the hemisphere. Local visibility also depends on darkness and clouds. The panel checks every five minutes. OLD DATA means an earlier forecast is displayed. Check the network and host clock, then press U.
 
 The host requests map tiles for the current view from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), vehicle positions from [ZTP Kraków](https://gtfs.ztp.krakow.pl/), and city search and forecast data from [Open-Meteo](https://open-meteo.com/).
+
+## RIFT · Last Breath
+
+See [RIFT in Fuse](../vapp/RIFT/) for the boot commands, controls and service requirements.

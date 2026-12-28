@@ -1,0 +1,199 @@
+RIFT / LAST BREATH  0.4.36
+OS V 128K + V-Bus with SVC.RIFT.
+On the card, U grants access. Y loads.
+Title art waits for a new key or Fire.
+A green HELIX panel shows the implant.
+MIRA types the threat report. You have
+three seconds to read it before SOS.
+
+WARDEN cut life support to save its core.
+Mira reports 12 survivors in cold sleep.
+Start the generator and restore oxygen.
+
+PULSE HAND / CHARGE
+The blue cabinet powers the left arm.
+Face the green generator on deck 07.
+Turn left with O. Centre the blue port.
+Stop. Hold M or Fire to plug in.
+White arcs and yellow sparks mean power.
+The AY crackles with each discharge.
+One bar takes 3 s. Release to unplug.
+Partial bars are lost on disconnect.
+Find another port left of the uplink
+on deck 08. SHIELD is independent.
+At 25 fps each bar lasts 7 s at rest.
+Firing drains it faster. Red means
+one bar left. No drain on the roof
+or in the data centre. At zero the
+visor fades blue, flickers and dies.
+R retries. SPACE returns to OS V.
+
+RG08 / DECK 08
+Type the PIN from Mira on the number row.
+Release Fire before entering it. Stay on
+the shuttle until both doors have opened.
+MIRA identifies autonomous wall lasers.
+All three guns take 5 hits to the core.
+The fins are armoured. Aim for the eye.
+First shot at 1.16 s. Then every 0.68 s.
+One hit costs one shield point.
+On LASER LOCK you have 0.56 seconds.
+Hold A to retreat or M to fire back.
+Use cover. Turning away is not enough.
+Power the uplink, then send the beacon.
+R retries the base until the ship arrives.
+
+RG08 / ROOF 09
+Send the beacon to take the roof lift.
+Crack the roof terminal code to unlock
+the data centre behind AI HAZARD.
+Press D at SOS to visit it directly.
+O to face the blinking green lamp.
+Q towards the desk. P to face it.
+Stand square to the screen and stop.
+At M CONNECT press M or Fire.
+HELIX ORBITAL / NADIR 09
+Look up the crew in the airlock tape.
+Type the call sign, then press ENTER.
+1 or CAPS+0 erases the last letter.
+Pad left/right chooses, fire accepts.
+Check both sky plates in OPTICS.
+Use O/P to compare with the almanac.
+WARDEN has replayed an old timestamp.
+Account for the age of the exposure.
+On UPLINK, Q/A edit. M sets each field.
+1 goes back a field. B leaves NADIR.
+On a pad, down exits from login/optics.
+At PARALLAX press M to go outside.
+Use O/P to centre the moon within
+five pixels of the top marker.
+Note the three digits next to LUNA.
+Face M CONNECT and press M again.
+Type the reading and press ENTER.
+On pad, hold Fire to edit digits.
+Up/down change, left/right move.
+Fire sends. B returns to the roof.
+HELIX stores your PIN on the ZX.
+Wait for the last transmission.
+Any new key or 30 s closes the link.
+The lift returns you to Base 08.
+
+AI HAZARD / SERVER HALL 10
+Follow the AI HAZARD heading to gate C.
+Look north at the HELIX diamond.
+No PIN triggers a red alert and siren.
+Step away before a second approach.
+After the uplink, let the door scan
+the PIN. Wait for ACCESS GRANTED.
+Walk in with Q. The cameras stay down.
+The west aisle is 10A. Turn right
+just past the gate. Turn left at the
+first corner and right again for 10B.
+Find the blue LED on a white rack.
+It stays dark four times as long.
+Face the port. Release directions.
+M or Fire plugs in the cable.
+Read the twelve blue lamps on HELIX.
+Each row lists order, sector, rack
+and wall. N north, W west, S south.
+Release Fire. Press M or Fire again
+for SYNCHRONIZE. You have 60 seconds.
+Find each rack in order. B04 is 10B
+rack 04. Aim at the panel, stop, tap
+M or Fire once. Green means accepted.
+A wrong press costs time only.
+TIME OUT? Reconnect at 10B to retry.
+At 12/12 the clock stops. Go back to
+the service jack. Plug in once more.
+Watch all 12 racks restore the O2
+component of the breathing mix.
+100% means the O2 target is met.
+The report appears after 10 seconds.
+B or Enter disconnects the terminal.
+You can return through the open gate.
+
+Music: Signal Deck / Night Shift
+T changes the mix. S toggles music.
+Design and code: Abraham and Varna
+
+Wait 8 seconds on SOS for a guided demo.
+RG08 walk speed is up 20% both ways.
+The turn rate stays the same.
+During DEMO press M or move to play.
+Release, then press again to take action.
+You start at the dock with full shields.
+R returns to SOS. SPACE exits to OS V.
+
+Tap Q to watch the Sentry. It hovers
+for 2.4 s, locks on, then dives.
+The first 1.2 s use room colours.
+AUTO HUD shows the type and threat.
+H switches the visor on or off.
+Hold H for one second to restore AUTO.
+HUD steadies the view and the hand.
+M or Fire shoots from the left hand.
+The implant kicks back 8 pixels.
+Three moving glyphs mean READY.
+Visor green always uses BRIGHT 1.
+White sights have a four-pixel gap.
+Two green-on-black cells on the wrist
+stay aligned as the room sways.
+Hunter moves 10% faster than Sentry.
+Warden moves 10% faster than Hunter.
+Watch LOCK for time left before a dive.
+Green turns bright on a kill. The core
+flashes white as three AY voices echo.
+On the warning, hold A to fall back
+or fire with M. After LOCK at 25 fps
+Sentry gives you 20 ticks, Hunter 18
+and Warden 16. Lasers give 14.
+Keep room behind you to dodge.
+Rotors pulse over quieter music in hover.
+A dive takes all three AY channels.
+Listen for the crash on your last shield.
+A fatal impact shakes the glass for
+1.4 s. R can interrupt the impact.
+View and side arrows move 2 pixels each
+way. The top message stays still.
+Hold M to board and fire at the Sentry.
+Two yellow markers mean you are on target.
+Your next door or goal flashes on the map.
+Approach and face each door to open it.
+Hold M to fill the 20-step power cell.
+The green generator has a rising tone.
+Short cues borrow only channel C.
+Shots and doors take all three voices.
+The ZX buffers up to 50 ticks of music.
+Music continues at its current position.
+Turn away or let go to cancel.
+Release M after powering up to rearm.
+
+1. Clear the Sentry at the cyan dock.
+2. Go through A to the lightning panel.
+   Power it. Turn left to recharge.
+3. Turn right. Hunt the drone beyond B.
+4. Turn right at the end. Take C to cryo.
+   Face WARDEN ahead, then turn right.
+5. Find the pulse panel. Restore oxygen.
+
+QAOPM / Sinclair 1 / Kempston port 31.
+Use number keys for the airlock PIN.
+Q A or 9 8     Advance / reverse
+O P or 6 7     Turn left / right
+M or 0         Fire / hold to use a panel
+C              Colour / monochrome view
+S              Music on/off (keep effects)
+T              Switch tracks (AY bus only)
+R              Restart
+SPACE          Return to OS V
+
+Red connection panel
+SPACE returns to OS V.
+V-BUS LOCKED or SESSION EXPIRED
+  Type VAPP RIFT. Press Enter.
+  If locked, press U. Press Y to start.
+LINK LOST or HOST BUSY
+  Check the host. R retries in place.
+  Stay in the app to keep your progress.
+CHECK RIFT VERSION
+  Use matching app and host versions.

@@ -1,0 +1,5 @@
+{
+  "format":"VAPP/1", "id":"osv.rift", "version":"0.4.36",
+  "title":"RIFT / Last Breath", "author":"Abraham and Varna",
+  "save_format":1, "services":["bus"], "devices":["SVC.RIFT"]
+}

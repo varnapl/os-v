@@ -16,6 +16,12 @@ Type `VAPP EARTH`, then press U and Y. The Z80 plots earthquake locations, storm
 
 [Watch EARTH](https://spectrumv.pl/#film-earth) · [Controls and source data](vapp/EARTH/)
 
+## RIFT · Last Breath
+
+[Play the training mission](vapp/RIFT/) · [Watch the four-minute film](https://spectrumv.pl/#film-rift)
+
+Type `VAPP RIFT`, then press U and Y. Press a key on the poster. On SOS, press M to play or wait eight seconds for the demo. OS V and V-Bus 2.0.0-dev.10 include the game and its renderer. It works offline.
+
 ## Polar lights and street maps
 
 <p><img width="48%" alt="NOAA forecast over the North Pole on a Spectrum" src="screenshots/aurora.png"> <img width="48%" alt="Kraków transit over OpenStreetMap on a Spectrum" src="screenshots/tram.png"></p>

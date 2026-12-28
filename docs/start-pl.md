@@ -39,3 +39,7 @@ Otwórz BUS lub wpisz polecenie. Spacją wrócisz do terminala. Każda usługa m
 [NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) podaje czas pomiaru i prognozy w UTC. Gęstsze zielone punkty oznaczają silniejszą aktywność. PEAK to najwyższa wartość dla półkuli. Widoczność zależy też od ciemności i zachmurzenia. Panel co pięć minut sprawdza aktualizacje. Przy OLD DATA sprawdź połączenie i zegar hosta, potem naciśnij U.
 
 Host pobiera mapy widocznego obszaru od [OpenStreetMap](https://www.openstreetmap.org/copyright), pozycje pojazdów z [ZTP Kraków](https://gtfs.ztp.krakow.pl/), a wyniki wyszukiwania miast i prognozę z [Open-Meteo](https://open-meteo.com/).
+
+## RIFT · Last Breath
+
+Po połączeniu wpisz `VAPP RIFT` i naciśnij Enter, a następnie U i Y. Na ekranie SOS wciśnij M, aby zagrać. Zobacz [instrukcję dla Fuse](https://spectrumv.pl/pl/lab/#rift).

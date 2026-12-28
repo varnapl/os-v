@@ -43,7 +43,7 @@ class Examples(unittest.TestCase):
             src.write_bytes(bytes((201,)))
             out = Path(tmp)/"RET.VAPP"
             for args in (["vapp/TEMPLATE",str(out),"--bin",str(src)],
-                         [str(out)], ["vapp/ORBIT.VAPP"], ["vapp/WAVE.VAPP"], ["vapp/EARTH.VAPP"]):
+                         [str(out)], ["vapp/ORBIT.VAPP"], ["vapp/WAVE.VAPP"], ["vapp/EARTH.VAPP"], ["vapp/RIFT.VAPP"]):
                 subprocess.run([sys.executable,"-B","vapp/pack.py",*args],check=True)
 
 
