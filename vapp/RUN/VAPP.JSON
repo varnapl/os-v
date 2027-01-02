@@ -1,0 +1,5 @@
+{
+  "format":"VAPP/1", "id":"osv.vector-run", "version":"1.1.0",
+  "title":"Vector Run", "author":"Abraham and Varna",
+  "save_format":1, "services":["bus","assets"], "devices":["VGPU","VMEM","VGUI"]
+}

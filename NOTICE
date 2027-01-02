@@ -1,0 +1,7 @@
+OS V SDK
+Copyright 2026–2027 OS V SDK contributors
+
+The Apache License, Version 2.0 applies to the project's original SDK
+source and sample code listed in LICENSING.md. This distribution includes
+a separate FastLine port credited in vapp/fastline.inc. No license to
+that port is granted by this notice.

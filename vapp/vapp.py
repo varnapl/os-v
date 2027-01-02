@@ -78,7 +78,7 @@ class Package:
         if 'devices' in m:
             parts=m['devices']
             check(type(parts) is list and 1<=len(parts)<=8 and
-                  all(type(k) is str and re.fullmatch(r'(?:CLOCK|GPU|AUDIO|DISK|AI|CAM|LINK|SVC\.[A-Z][A-Z0-9_]{0,11})',k) for k in parts)
+                  all(type(k) is str and re.fullmatch(r'(?:CLOCK|GPU|VGPU|VMEM|VGUI|AUDIO|DISK|AI|CAM|LINK|SVC\.[A-Z][A-Z0-9_]{0,11})',k) for k in parts)
                   and len(set(parts))==len(parts) and len(' '.join(parts))<=42, 'CHECK DEVICE LIST')
         check('score' not in sv or 'daily' in sv, 'SCORE NEEDS DAILY')
         check('COVER.SCR' not in files or len(files['COVER.SCR']) == 6912, 'COVER NEEDS 6912 BYTES')

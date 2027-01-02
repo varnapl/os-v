@@ -1,7 +1,5 @@
 # V-Bus · instrukcja dla agenta tworzącego usługę OS V
 
-Jeżeli wyniku potrzebuje program lub gra na Spectrum, w tym samym pliku dodaj [DATA/1](DATA-1-pl.md). Skorzystaj z [wave.py](../services/wave.py). Opisz pola i jednostki, ogranicz rozmiary i sprawdź pusty wynik, jedną stronę oraz wiele stron w [SDK](../check.py).
-
 Przygotuj dla użytkownika **jeden samodzielny plik Python**. Po instalacji w lokalnym panelu V-Bus ten sam moduł działa z terminala ZX i z zakładki Pliki. System na Spectrum, klient sieciowy i kod bramy pozostają bez zmian. Ten format służy do obróbki pojedynczego pliku. Profile modeli dodaje się osobno w zakładce **Agenci AI**.
 
 ## Co dostarczyć
@@ -76,3 +74,6 @@ Każde zadanie działa w osobnym procesie w tymczasowym katalogu. Przy instalacj
 4. Pełny przykład pobierzesz przyciskiem **Przykład KICKS**. Z plikiem `LUNA.MOD` widocznym w DIR wykonaj `SVC MOD LUNA.MOD`, następnie `SVC KICKS LUNA_SYNC.BIN`. Oczekuj 34 akcentów na 1536 ramek. Dodatkowe uderzenia wypadają w ramkach 354, 738 i 1122.
 5. Przy aktualizacji wskaż nowy moduł z tym samym ID. Panel zachowa jedną poprzednią wersję. Wybierz **Cofnij wersję**, żeby wrócić do niej. **Wyłącz** zostawia moduł na później. **Usuń** kasuje obie wersje po potwierdzeniu. Panel obsługuje do 12 własnych usług.
 
+## Dane dla aplikacji VAPP
+
+Jeśli program Z80 potrzebuje danych z usługi, sprawdź DATA-1.md i pobierz SDK Z80 z panelu. WAVE pokazuje stronicowanie. W FLOW zobacz, jak pobrać cały cykl przed animacją i skopiować każdą stronę przez `VD_STAGE_PAGE` do banku 7. Dla danych zmiennych wariant `FLOW_STREAM` przygotowuje następną porcję w trakcie rysowania obecnej. Uwzględnij czas synchronicznego odbioru na granicy porcji. Metodę opisz statycznie w `VBUS_API` z dokładnym rozmiarem argumentu i rekordu. Wymagaj jawnej zgody na `SVC.ID`. Dziel dane według kosztu pracy ZX. Do `VD_STAGE` wybierz porcję do 4080 bajtów w jednej odpowiedzi. Oddziel koszty obliczeń, przesyłania i rysowania w pomiarach. Sprawdź odmowę dostępu, zmianę wersji, anulowanie, błędną długość oraz powrót do OS V.

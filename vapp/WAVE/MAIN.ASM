@@ -18,42 +18,40 @@ start:  di
         ldir
         ld hl,request
         ld bc,1                 ; one byte AFTER the command terminator
-        call VB_SEND
-        jp c,failed
-        ld a,200                ; bounded retries, no interrupts at the gate
-        ld (tries),a
-poll:   ld hl,first
-        call VB_QUERY
-        jr nc,received
-        cp 6
-        jp nz,failed
-        ld bc,9000
-delay:  dec bc
-        ld a,b
-        or c
-        jr nz,delay
-        call space
-        ret z
-        ld hl,tries
-        dec (hl)
-        jr nz,poll
-        jp failed
-
-received:
-        ld de,4096
-        ld ix,header0
-        call draw_page
+        ld de,shape
+        call VD_START
         jr c,failed
+        ld hl,first
+        ld a,200
+        call VD_WAIT
+        jr c,abort
+        or a
+        jr nz,abort             ; 2048 points require exactly two pages
+        call draw_page
+        jr c,abort
         ld hl,second
-        call VB_QUERY
-        jr c,failed
-        ld de,32
-        ld ix,header1
+        call VD_READ
+        jr c,abort
+        or a
+        jr z,abort
+        ld de,(VD_TOTAL)
+        ld a,d
+        cp 8
+        jr nz,abort
+        ld a,e
+        or a
+        jr nz,abort
         call draw_page
-        jr c,failed
+        jr c,abort
         ld hl,release
-        call VB_QUERY
+        call VD_CANCEL
         jr wait_key
+abort:  push af
+        ld hl,release
+        call VD_CANCEL
+        pop af
+        cp 7
+        ret z
 failed: ld a,2                  ; red border, leave via Space
         out ($fe),a
 wait_key:
@@ -67,23 +65,8 @@ space:  ld a,$7f
         and 1
         ret
 
-; Exact lengths and headers for this fixed-size dataset. V_DATA is
-; overwritten on every gate call, so consume each page immediately.
+; HL and BC cover only the validated records for the current page.
 draw_page:
-        ld h,b
-        ld l,c
-        or a
-        sbc hl,de
-        jr nz,bad
-        ld hl,V_DATA
-        ld b,16
-check:  ld a,(ix+0)
-        cp (hl)
-        jr nz,bad
-        inc hl
-        inc ix
-        djnz check
-        ld bc,(V_DATA+14)
 point:  ld e,(hl)               ; x
         inc hl
         ld a,(hl)               ; y
@@ -133,14 +116,11 @@ plot:   or (hl)
         ret
 bad:    scf
         ret
-tries:  db 0
 request:db "SVC.WAVE START PATH",0,75
 first:  db "SVC.WAVE POLL",0
 second: db "SVC.WAVE PAGE 1",0
 release:db "SVC.WAVE CANCEL",0
-header0:db "VD1",0,"XY01"
-        dw 2,2048,0,2040
-header1:db "VD1",1,"XY01"
-        dw 2,2048,2040,8
-        include "vbus.inc"
+shape:  db "XY01"
+        dw 2,2048
+        include "vdata.inc"
         assert $<=$ffff

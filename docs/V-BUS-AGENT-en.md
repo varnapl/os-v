@@ -1,7 +1,5 @@
 # V-Bus · building a service for OS V
 
-For data consumed by games or other VAPPs, implement the optional [DATA/1 contract](DATA-1.md) in the same file. Start from [wave.py](../services/wave.py). Document the binary layout, set bounds and test the empty, one-page and multi-page cases in the [SDK](../check.py).
-
 Deliver **one self-contained Python file**. Once installed in the local V-Bus panel it works both from the ZX terminal and from the Files tab. Leave the Spectrum software, network client and bridge unchanged. Each invocation processes one input file. Configure language model profiles separately under **Agenci AI**.
 
 ## What to deliver
@@ -73,5 +71,5 @@ The bridge checks imports and the function signature at installation with a 5-se
 1. In **Usługi → Dodaj usługę**, pick the file. Check its ID and source before choosing **Zainstaluj i włącz** (install and enable). You can do this while the bridge is live. If stopped, start it under **Połączenie**.
 2. Run `SVC` on the Spectrum. Use `NEXT` if you see `NEXT / MORE`. Verify the new ID. Locate your input in `DIR`. For a file only in Share, enable sharing and use `LAB GET NAME.BIN`.
 3. Run `SVC ZEROS DEMO.BIN` on the three bytes 00 01 00. Expect `ZEROS 2 / 3 BYTES`. Alternatively select the service beside a session file under **Pliki** and click **Wykonaj**.
-4. Download the full sample via **Przykład KICKS**. The companion [LAB.ZIP](https://spectrumv.pl/downloads/vbus-0.4/LAB.ZIP) contains LUNA.MOD. With the archive in `DIR`, run `SVC ZIP LAB.ZIP`, then `SVC MOD LUNA.MOD` and `SVC KICKS LUNA_SYNC.BIN`. Expect 34 hits in 1536 frames. Off-grid hits occur at frames 354, 738 and 1122.
+4. Download the full sample via **Przykład KICKS**. The companion [LAB.ZIP](https://spectrumv.pl/downloads/v3.0.5/tools/LAB.ZIP) contains LUNA.MOD. With the archive in `DIR`, run `SVC ZIP LAB.ZIP`, then `SVC MOD LUNA.MOD` and `SVC KICKS LUNA_SYNC.BIN`. Expect 34 hits in 1536 frames. Off-grid hits occur at frames 354, 738 and 1122.
 5. Update using a module with the same ID. The panel retains one prior version. **Cofnij wersję** restores it. **Wyłącz** disables a module. **Usuń** deletes both versions after confirmation. The panel supports up to 12 user services.

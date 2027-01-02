@@ -68,6 +68,33 @@ All integers are little-endian. Capacity is floor(4080 / row). Validate the sche
 | 5 | Worker, network or record failure. Offer retry or offline data. |
 | 6 | Busy. Retry the pending operation later. Do not send START again after acknowledgement. |
 
+## Optional Z80 reader
+
+Get the SDK from Services in the local control panel. Include `vdata.inc` once, after your code. It includes both lower-level gate files. The helper uses mutable storage in your application and reads one snapshot at a time. See `Wave/MAIN.ASM` for a complete example.
+
+1. For `VD_START` set HL to the START string, BC to the input length and DE to a persistent descriptor. Use four schema bytes followed by words for row width and the maximum row count. Keep the descriptor outside V_DATA. Choose limits within the DATA/1 bounds.
+2. Set HL to the POLL string and A to a retry budget of 1–255. Call `VD_WAIT`. The loop checks Space between retries. Local status 7 means cancel. Status 6 at return means the budget ran out. This budget counts attempts, with network time added per attempt.
+3. On success, CF is clear. BC is the number of records, HL points to the first one and A is 1 on the final page. Handle BC=0 for an empty result. Check field values before drawing. The next call overwrites the buffer.
+4. For more pages, set HL to the next PAGE command and call `VD_READ`. The helper validates the schema, width, record bounds, total, length, page order and final flag. It rejects skipped or repeated pages. For random access use VB_QUERY.
+5. On completion or early exit after a successful START, set HL to the CANCEL command and call `VD_CANCEL`.
+
+## Overlap drawing with the next request
+
+The optional `vpipe.inc` includes `vdata.inc`. It uses existing DATA/1 operations. One input batch must fit in a single page. The caller chooses what to request next. No plugin runs on a speculative request from the gateway.
+
+1. Begin with `VD_START` and a successful `VD_WAIT`. Immediately call `VD_STAGE` with DE pointing at application RAM and BC holding its capacity in bytes. Use disjoint storage above $7017, outside the stack, live code and variables. Leave room for the first address past the block without wrapping.
+2. CF=1 and A=2 mean invalid range, insufficient room or a multi-page snapshot. CF=0 returns HL at the local copy, BC holding its row count. The copy contains only records. Check the count before using them, including the empty case.
+3. Save the pointer and count if needed. Send the next `VD_START` before rendering the local batch. This replaces the completed snapshot on the host. Read the next result only when needed. Cancel the outstanding request on exit or a change of scene. The gate itself is synchronous. Plan the remaining calls between batches.
+4. Keep VA1 access in the foreground with DI, IM 1, ROM 1 and bank 0. FLOW also maps bank 7 to stage records with interrupts disabled. It restores bank 0 before every gate call.
+
+## Preload a repeating sequence
+
+The default FLOW 1.1 sends `SVC.WAVE START LOOP` without an argument. The host supplies 1024 SF01 motion records, split across two pages of 1020 and 4 records. The Z80 checks the total, stages both pages at $E000–$EFFF in bank 7 above the shadow screen, then releases the job. The renderer computes each frame from four bytes and swaps screens 5 and 7 on the next interrupt. The loop needs no further network access.
+
+Use `VD_STAGE_PAGE` immediately after a successful `VD_WAIT` or `VD_READ`. DE points at the destination of this page and BC is the remaining capacity there in bytes. Apply the same range and overlap rules as `VD_STAGE`. CF clear returns HL pointing to this copy and BC equal to the number of records on this page. CF set returns A=2. Check the expected total and final flag before consuming a sequence. Restore bank 0 before calling the gate again, even on failure.
+
+For changing sources, assemble with `-DFLOW_STREAM`. This variant calls `SVC.WAVE START SURF` with a single input byte from 0 to 15. Each batch contains 64 records of four bytes. A record is two unsigned start indices into the 5x and 13x sine tables, followed by two signed Q5.3 row increments in phase units. For row j, add floor((j * increment + 4) / 8) times 205 or 197 respectively to the starting index and wrap at 256. The Z80 uses these coefficients to compute 30 columns across 18 rows. See `Flow/MAIN.ASM` and `Flow/tables.py`. Install the updated `Wave/wave.py` before running `VAPP FLOW`.
+
 ## Built-in datasets
 
 Each request below has zero input. Times are unsigned Unix seconds UTC. Positions are signed latitude then longitude in millionths of a degree. Negative values mean south and west. Python struct formats specify the exact widths.
@@ -79,6 +106,8 @@ Each request below has zero input. Times are unsigned Unix seconds UTC. Position
 | EARTH · VOLCANOES | VO01 | <code>&lt;Iii20s</code> | Latest time, position and uppercase ASCII title truncated or zero-padded to 20 bytes. Up to 12 NASA EONET open events. |
 | EARTH · SOLAR | XR01 | <code>&lt;II</code> | Time and NOAA GOES 0.1–0.8 nm X-ray flux in nW/m², ascending, up to 6000 rows. Missing samples are omitted. |
 | ISS · TRACK | ISS1 | <code>&lt;IiiII</code> | Time, position, altitude in metres, speed in km/h ×100. Ten estimated positions around the query time, including predictions. Shared with the ISS panel for up to 60 seconds. |
+| WAVE · LOOP (SDK example) | SF01 | <code>&lt;BBbb</code> | Empty input. All 1024 records of a motion cycle. |
+| WAVE · SURF (SDK example) | SF01 | <code>&lt;BBbb</code> | One batch index, 0–15. Returns 64 sets of drawing parameters. |
 | WAVE · PATH (example) | XY01 | <code>&lt;BB</code> | One input byte, 0–75. Returns 2048 pairs of screen coordinates x (0–255), y (0–191). |
 
 Use measured timestamps, especially for cached or discontinuous series. Data providers include [USGS](https://earthquake.usgs.gov/), [NASA EONET](https://eonet.gsfc.nasa.gov/), [NOAA SWPC](https://www.swpc.noaa.gov/) and [Where the ISS at?](https://wheretheiss.at/).

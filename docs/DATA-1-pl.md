@@ -43,3 +43,7 @@ Na początku strony jest 16 bajtów. W bajtach 0–2 sprawdź `VD1`, w bajcie 3 
 Przykładowo `EQ01` to 20 bajtów na wstrząs. W pierwszych czterech jest czas UTC w sekundach od epoki Unix. Dalej są trzy 32-bitowe liczby ze znakiem, kolejno szerokość i długość w milionowych częściach stopnia oraz głębokość w metrach. Następne dwa bajty zawierają magnitudę pomnożoną przez 100, a ostatnie dwa są zarezerwowane. Zamiast ładować całą mapę, możesz przeliczyć współrzędne na pozycję znacznika w grze.
 
 [Specyfikacja, wszystkie formaty i kody błędów](DATA-1.md) · [Dekoder referencyjny](../vbus_data.py) · [Tworzenie usług](V-BUS-AGENT.md)
+
+## Animacja w OS V 3.0.5
+
+Nowszy [moduł WAVE](../services/wave.py) ma też dwie metody dla aplikacji [FLOW](../vapp/Flow/MAIN.ASM). `LOOP` zwraca 1024 rekordy po cztery bajty. `SURF` przyjmuje bajt od 0 do 15 i zwraca wybrany fragment po 64 rekordy. Złożenie wszystkich 16 fragmentów daje ten sam ruch. Użyj [vdata.inc](../vapp/vdata.inc) do odbierania stron albo [vpipe.inc](../vapp/vpipe.inc) do pracy z partiami. [Pełny opis procedur po angielsku](DATA-1.md#optional-z80-reader).

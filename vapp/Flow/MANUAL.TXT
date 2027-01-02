@@ -1,0 +1,10 @@
+FLOW    /    V-BUS DATA/1
+
+Install or update Wave/wave.py from this SDK.
+Press U, then Y. Space returns to OS V.
+
+WAVE sends 4 KiB of motion before the first
+frame. The Z80 draws 540 points every refresh
+and alternates the two 128K screens.
+
+Red border? Check WAVE, the LOOP method and U.

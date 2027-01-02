@@ -1,14 +1,28 @@
 # OS V · VAPP/1
+## Game Lab na Spectrum
+
+1. Wpisz `GAME` lub `SVC GAME`. `GAME 1`, `GAME 2` i `GAME 3` otwierają osobne projekty w profilu `VAPP USER`. Działają z lokalną bramą również bez internetu.
+2. Klawiszami **Q/A** wybierz pole, **O/P** zmień wartość. Możesz zmienić model, prędkość, cel, szerokość bramki, kolor i liczbę okrążeń. **R** obraca model w podglądzie.
+3. Naciśnij **T**. Wybierz bramkę klawiszami **O/P** i przesuń ją między pięcioma torami przez **Q/A**. Enter zatwierdza układ, **Z** cofa ostatnią zmianę.
+4. **G** zapisuje projekt na bramie i buduje grę w plikach sesji. Naciśnij spację, wpisz polecenie z dolnego paska, zwykle `VAPP RUN1`, i naciśnij **Y** na karcie. Do pobrania własnej kopii służy karta Pliki. Po ponownym uruchomieniu bramy otwórz numer projektu i naciśnij **G**, aby odtworzyć pakiet w nowej sesji.
+5. Steruj przez **O/P**, Sinclair 1 lub Kempston. Przelatuj przez turkusowe bramki albo omijaj czerwone zapory. Liczy się środek pojazdu. Po trzech błędach kończy się próba. **M** lub fire powtarza trasę, spacja kończy grę.
+
+### Własny kod Z80
+
+`GAME CODE` umieszcza w pustym buforze ASM prostą grę na refleks. Wpisz `ASM`, potem `LIST`. Wiersz `110 LD BC,2000` przyspieszy ruch. Wpisz `END`, potem `GAME BUILD`. Uruchom wynik przez `VAPP CODE1` i **Y**. Naciśnij **M**, gdy turkusowy znacznik znajdzie się nad żółtym. Zielona ramka oznacza trafienie. Spacja kończy próbę.
+
+`GAME BUILD` składa także własny program z bieżącego bufora ASM. Zapisuje kolejne pliki CODE z rozszerzeniami ASM i VAPP w sesji. Start pod $C000, wyjście przez RET. Zachowaj kopie przed zamknięciem bramy. Pakiet deklaruje trzy urządzenia lokalne. VGPU oblicza projekcję i oświetlenie, VMEM udostępnia 64 banki po 16 KiB i 64 KiB pamięci podręcznej na hoście, VGUI obsługuje formularze. Dane VGPU, VMEM i VGUI są prywatne dla uruchomienia gry. W SDK znajdziesz instrukcje, źródła RUN i procedurę FastLine.
+
 ## Jak powiązać własną grę z systemem
 
 Pakiet .VAPP to pojedyncze archiwum ZIP. V-Bus sprawdza jego strukturę, pokazuje kartę aplikacji i po potwierdzeniu przesyła kod na ZX. Sama gra steruje zapisem, pobieraniem zasobów i momentem powrotu do powłoki. W czasie animacji nie działa żadne zadanie sieciowe w tle na Spectrum.
 
 ### Uruchomienie
 
-1. Uruchom nowy V-Bus. Włącz Share w usługach. W panelu Pliki dodaj własny plik .VAPP albo umieść go w Share.
-2. Uruchom ZX 128K z nowym obrazem OS V przez Spectranet i sprawdź połączenie komendą `NET`. Przy wymianie wersji systemu zrestartuj ZX po zapisaniu pracy.
+1. Uruchom V-Bus. Wyślij plik .VAPP do sesji ZX w panelu Pliki. Możesz także włączyć Share i umieścić tam pakiet.
+2. Uruchom ZX 128K z nowym obrazem OS V przez Spectranext (SPX) i sprawdź połączenie komendą `NET`. Przy wymianie wersji systemu zrestartuj ZX po zapisaniu pracy.
 3. Wpisz `VAPP USER VARNA`. Profil zapamięta się na bramie. Nick ma od 1 do 12 znaków ASCII. Pierwszy jest literą lub cyfrą. Później dozwolone są także minus i podkreślenie. Domyślna nazwa to PLAYER.
-4. Wpisz VAPP, aby zobaczyć listę. Komenda VAPP NAZWA otworzy kartę pliku NAZWA.VAPP. W świeżej konfiguracji pełnego V-Bus znajdziesz tu również EARTH.
+4. Wpisz VAPP, aby zobaczyć listę. Komenda VAPP NAZWA otworzy kartę pliku NAZWA.VAPP. W bibliotece zobaczysz również wbudowane aplikacje włączone na bramie.
 5. Q i A przesuwają wybór. P i N zmieniają stronę. ENTER otwiera kartę, I instrukcję, C okładkę, a H tabelę wyników. B cofa. Spacja zamyka bibliotekę. Na karcie Y uruchamia program.
 
 **Uruchamiaj tylko zaufane pakiety.** Z80 wykonuje kod bez izolacji. Kontrola CRC wykrywa uszkodzenia podczas przesyłania. Nie potwierdza autorstwa ani bezpieczeństwa kodu. W grze przypisz klawisz wyjścia, na przykład X, do procedury porządkującej i RET. Zawieszony program może wymagać resetu.
@@ -90,10 +104,6 @@ Wyniki należą do konkretnej zawartości paczki i daty UTC z chwili startu. Udo
 
 Gra sama odtwarza ducha. Symuluj przeciwnika według tych samych reguł i z tym samym ziarnem. Przy 50 klatkach na sekundę zapis jednego bajtu sterowania na klatkę wystarczy na około 81 sekund. Przy dłuższych rundach zapisuj zmiany kierunku i czas trwania. Trzymaj zapis bieżącego lotu poza V_DATA, zanim wywołasz inną funkcję.
 
-### Dane z wtyczek
-
-[WAVE](WAVE/) pokazuje, jak przekazać parametr z Z80 do Pythona i odebrać 2048 punktów. [Instrukcja DATA/1](../docs/DATA-1-pl.md) opisuje również odczyt danych z EARTH i ISS.
-
 ### Urządzenia V-Bus dla programów Z80
 
 Włącz Share w panelu i dodaj gotowy plik ORBIT.VAPP przez kartę Pliki. Na ZX wpisz VAPP ORBIT, naciśnij Y, potem Enter, aby zmienić kąt. Spacja zamyka przykład. Procedura wysyła parametr, czeka na wynik i kopiuje 2048 bajtów pod $4800. Po drodze nie zapisuje plików. Jest to test wymiany danych, bez wymogu ciągłego przesyłania klatek.
@@ -108,7 +118,32 @@ W VAPP.JSON dodaj "bus" do tablicy services oraz tablicę devices z nazwami uży
 
 Na karcie aplikacji klawisz U włącza lub wyłącza zgodę na wymianę danych z AI, LINK, CAM oraz zadeklarowanymi dodatkami SVC. Zgoda obejmuje jedno uruchomienie przez Y. Domyślnie urządzenia zewnętrzne pozostają zablokowane. Odpowiedź SYS LIST wylicza zadeklarowane i odblokowane nazwy oddzielone spacjami. Brak podłączonego źródła, modelu lub partnera może nadal uniemożliwić wykonanie operacji. Uruchamiaj zaufany kod. Nazwa pakietu ani CRC nie potwierdzają autorstwa.
 
-Na końcu źródła włącz vbus.inc. Zawiera też vapp.inc. Używaj w kodzie głównym przy DI, IM 1 i banku 0. Zawsze sprawdzaj CF i rozmiar odpowiedzi. Każda operacja to jedno synchroniczne połączenie z hostem. Zlecenia planuj poza krytyczną pętlą odświeżania.
+Przykład WAVE pobiera 2048 współrzędnych od usługi i rysuje krzywą na ZX. W panelu Usługi dodaj sprawdzony moduł `../services/wave.py`. Wyślij `WAVE.VAPP` do sesji. Na ZX wpisz `VAPP WAVE`, potem U i Y. Kod `WAVE/MAIN.ASM` korzysta z `vdata.inc`. Ten plik dołącza również `vbus.inc` i `vapp.inc`. Szczegóły protokołu i rejestrów znajdziesz w ../docs/DATA-1.md. Po zmianie kodu zbuduj przykład z katalogu SDK.
+
+    sjasmplus --inc=. --raw=wave.bin WAVE/MAIN.ASM
+    python3 pack.py WAVE WAVE2.VAPP --bin wave.bin
+
+### FLOW na dwóch ekranach
+
+Prześlij do sesji `FLOW.VAPP`. Wymaga aktualnego `../services/wave.py` z metodą `LOOP`. Wpisz `VAPP FLOW`, następnie U i Y. Spacja wraca do systemu. Żeby zbudować przykład w katalogu SDK, wykonaj oba polecenia.
+
+    sjasmplus --inc=. --inc=Flow --raw=flow.bin Flow/MAIN.ASM
+    python3 pack.py Flow FLOW2.VAPP --bin flow.bin
+
+Plik `Flow/FLOW.DAT` zawiera tablice dla Z80 i dwa paski z tekstem. Polecenie `python3 tables.py` w katalogu Flow odtwarza go z dołączonych glifów.
+
+Domyślnie V-Bus przygotowuje 1024 rekordy po cztery bajty. Wywołania `VD_WAIT` i `VD_READ` sprawdzają kolejne strony. Po każdym udanym odczycie `VD_STAGE_PAGE` kopiuje rekordy do pamięci wskazanej w DE, sprawdzając pojemność w BC. Po sukcesie HL wskazuje kopię, a BC zawiera liczbę rekordów na tej stronie. Przy błędzie CF jest ustawione. FLOW na czas kopiowania włącza bank 7 i odkłada parametry pod adresami $E000–$EFFF za drugim ekranem. Przed każdym wywołaniem bramy przywraca bank 0. Po odebraniu danych kończy zlecenie i rysuje naprzemiennie w bankach 5 i 7. W FuseX na profilu 128K pełna pętla działa w tempie 50 kl./s.
+
+### Porcje na żywo
+
+Jeśli dane zmieniają się w trakcie animacji, skompiluj ten sam przykład z metodą `SURF`. Z80 prosi o następne 64 rekordy z wyprzedzeniem. Na granicy porcji czeka na synchroniczny transfer. Ta odmiana ma to samo ID i służy do porównania obu sposobów pracy.
+
+    sjasmplus --inc=. --inc=Flow -DFLOW_STREAM --raw=stream.bin Flow/MAIN.ASM
+    python3 pack.py Flow STREAM.VAPP --bin stream.bin
+
+`vpipe.inc` dołącza `vdata.inc`. Po odebraniu jednego pełnego pakietu przez `VD_WAIT` wywołaj `VD_STAGE` z DE wskazującym bufor aplikacji i BC równym jego pojemności. CF oznacza błąd. Po sukcesie HL wskazuje kopię rekordów, a BC podaje ich liczbę. Wtedy możesz wysłać następne `VD_START`. Host pracuje równolegle z obliczeniami Z80. Zlecaj tylko dane potrzebne do dalszej pracy, korzystaj z terminu oczekiwania i wywołaj `VD_CANCEL` przy wyjściu. Po zmianie decyzji anuluj poprzednie zlecenie. Szczegóły są w ../docs/DATA-1.md.
+
+Jeśli korzystasz tylko z prostych wywołań, na końcu źródła włącz vbus.inc. Zawiera też vapp.inc. Używaj w kodzie głównym przy DI, IM 1 i banku 0. Zawsze sprawdzaj CF i rozmiar odpowiedzi. Każda operacja to jedno synchroniczne połączenie z hostem. Zlecenia planuj poza krytyczną pętlą odświeżania.
 
 ~~~asm
         ld hl,cmd

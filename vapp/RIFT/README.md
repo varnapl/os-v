@@ -6,7 +6,7 @@ WARDEN has cut oxygen to twelve people in cryosleep. Charge the Pulse Hand, cros
 
 ## Play on one computer
 
-1. Download a **full [OS V and V-Bus package](https://github.com/varnapl/os-v/releases/tag/v2.0.0-dev.10)**. Unzip the entire archive. Use Start.command on Apple Silicon, Start.cmd on Windows x64, or Python 3.11+ with the portable package. The standalone RIFT.VAPP in this repository is for inspection. Its matching renderer is part of V-Bus.
+1. Download a **full [OS V and V-Bus package](https://github.com/varnapl/os-v/releases/latest)**. Unzip the entire archive. Use Start.command on Apple Silicon, Start.cmd on Windows x64, or Python 3.11+ with the portable package. The standalone RIFT.VAPP in this repository is for inspection. Its matching renderer is part of V-Bus.
 2. Select local emulator mode, enable TNFS, VAPP and RIFT and start V-Bus. Leave the host running. No AI account, cloud service, Share or WEB required. Stop any previous gateway after saving its session.
 3. In Fuse or FuseX select a ZX Spectrum 128K, enable Spectranet, configure the firmware and open BASIC. The emulator and ROMs are separate. See [emulation setup](https://spectranext.net/emulation.html). With slot 2 free, enter these lines.
 
